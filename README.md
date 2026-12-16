@@ -12,14 +12,7 @@ response schemas, aggregation, and threshold behavior without making model calls
 It does not evaluate language quality. Explicit live mode uses DeepEval's native
 OpenAI model adapter and environment credentials.
 
-```mermaid
-flowchart LR
-    C[Six-turn synthetic case] --> M[Native DeepEval metrics]
-    R[Scripted replay judge] --> M
-    L[Explicit live model] --> M
-    M --> A[SDK aggregation and thresholds]
-    A --> J[JSON report and exit status]
-```
+![Conversation Retention Eval · Architecture and data flow](docs/architecture.svg)
 
 ## Code map
 
@@ -38,13 +31,13 @@ Python 3.10 or newer is recommended; validation used Python 3.13.9.
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python -B -m conversation_eval
-.venv\Scripts\python -B -m conversation_eval --case forgotten --report reports/forgotten.json
-.venv\Scripts\python -B -m pytest -q -p no:cacheprovider
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -B -m conversation_eval
+.\.venv\Scripts\python.exe -B -m conversation_eval --case forgotten --report reports/forgotten.json
+.\.venv\Scripts\python.exe -B -m pytest -q -p no:cacheprovider
 ```
 
-On macOS/Linux use `.venv/bin/python` in place of `.venv\Scripts\python`.
+On macOS/Linux use `.venv/bin/python` in place of `.\.venv\Scripts\python.exe`.
 The retained replay produces scores `1.0`, `1.0`, and `0.9`. The forgotten replay
 produces `2/3`, `2/3`, and `0.3`. These are scripted integration expectations,
 not measured model accuracy. A successful gate exits 0; a failing gate exits 1;
@@ -57,7 +50,7 @@ environment. Set `CONVERSATION_JUDGE_MODEL` to a model supported by DeepEval's
 OpenAI adapter (default `gpt-4o-mini`), then run:
 
 ```powershell
-.venv\Scripts\python -B -m conversation_eval --live --case retained --report reports/live.json
+.\.venv\Scripts\python.exe -B -m conversation_eval --live --case retained --report reports/live.json
 ```
 
 Live mode sends the synthetic transcript and evaluation prompts to the provider
