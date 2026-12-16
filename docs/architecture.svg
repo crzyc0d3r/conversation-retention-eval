@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="873" height="475" viewBox="0 0 873 475" role="img" aria-labelledby="title description">
+  <title id="title">Conversation Retention Eval · Architecture and data flow</title>
+  <desc id="description">Six-turn synthetic case → Native DeepEval metrics. Scripted replay judge → Native DeepEval metrics. Explicit live model → Native DeepEval metrics. Native DeepEval metrics → SDK aggregation and thresholds. SDK aggregation and thresholds → JSON report and exit status.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
+    <g id="i-chip" class="glyph"><rect x="9" y="9" width="30" height="30" rx="5"/><path d="M17 17h14v14H17ZM17 3v6m14-6v6m-14 30v6m14-6v6M3 17h6m-6 14h6m30-14h6m-6 14h6"/></g>
+    <g id="i-grid" class="glyph"><rect x="5" y="5" width="38" height="38" rx="5"/><path d="M5 17h38M5 30h38M18 5v38m13-38v38"/></g>
+    <g id="i-loop" class="glyph"><path d="M5 20a19 19 0 0 1 35-7l2 4m0-12v12H30m13 11a19 19 0 0 1-35 7l-2-4m0 12V31h12"/></g>
+    <g id="i-scale" class="glyph"><path d="M24 5v36m-10 1h20M6 12h36M10 12 2 29q8 10 16 0Zm28 0-8 17q8 10 16 0ZM2 29h16m12 0h16"/></g>
+  </defs>
+  <rect x="1" y="1" width="871" height="473" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M223.81,68.45 C256.31,80.76 293.38,94.81 326.95,107.53" class="edge-bg"/><path d="M223.81,68.45 C256.31,80.76 293.38,94.81 326.95,107.53" class="edge"/><polygon class="arrow" points="328.09,104.1 336.44,111.12 325.53,110.84"/></g>
+    <g class="gray"><path d="M428.5,68.3 C428.5,77.85 428.5,88.45 428.5,98.67" class="edge-bg"/><path d="M428.5,68.3 C428.5,77.85 428.5,88.45 428.5,98.67" class="edge"/><polygon class="arrow" points="432.11,98.48 428.5,108.78 424.9,98.48"/></g>
+    <g class="gray"><path d="M620.62,68.45 C590.18,80.74 555.47,94.75 524.01,107.44" class="edge-bg"/><path d="M620.62,68.45 C590.18,80.74 555.47,94.75 524.01,107.44" class="edge"/><polygon class="arrow" points="525.76,110.63 514.86,111.14 523.06,103.94"/></g>
+    <g class="gray"><path d="M428.5,181.26 C428.5,190.73 428.5,201.27 428.5,211.55" class="edge-bg"/><path d="M428.5,181.26 C428.5,190.73 428.5,201.27 428.5,211.55" class="edge"/><polygon class="arrow" points="432.11,211.53 428.5,221.83 424.9,211.53"/></g>
+    <g class="gray"><path d="M428.5,302.32 C428.5,311.96 428.5,322.5 428.5,332.71" class="edge-bg"/><path d="M428.5,302.32 C428.5,311.96 428.5,322.5 428.5,332.71" class="edge"/><polygon class="arrow" points="432.11,332.57 428.5,342.87 424.9,332.57"/></g>
+    <g class="ink"><rect class="node" x="0" y="0" width="271" height="68" rx="14"/><circle class="well" cx="31" cy="34" r="20"/><use xlink:href="#i-grid" transform="translate(17.8,20.8) scale(.55)"/><text x="156.5" y="40" class="main">Six-turn synthetic case</text></g>
+    <g class="green"><rect class="node" x="285" y="113" width="287" height="68" rx="14"/><circle class="well" cx="316" cy="147" r="20"/><use xlink:href="#i-bars" transform="translate(302.8,133.8) scale(.55)"/><text x="449.5" y="153" class="main">Native DeepEval metrics</text></g>
+    <g class="ink"><rect class="node" x="298" y="0" width="261" height="68" rx="14"/><circle class="well" cx="329" cy="34" r="20"/><use xlink:href="#i-loop" transform="translate(315.8,20.8) scale(.55)"/><text x="449.5" y="40" class="main">Scripted replay judge</text></g>
+    <g class="ink"><rect class="node" x="586.5" y="0" width="234" height="68" rx="14"/><circle class="well" cx="617.5" cy="34" r="20"/><use xlink:href="#i-chip" transform="translate(604.3,20.8) scale(.55)"/><text x="724.5" y="40" class="main">Explicit live model</text></g>
+    <g class="green"><rect class="node" x="298" y="226" width="261" height="76" rx="14"/><circle class="well" cx="329" cy="264" r="20"/><use xlink:href="#i-scale" transform="translate(315.8,250.8) scale(.55)"/><text x="449.5" y="258.5" class="main">SDK aggregation and</text><text x="449.5" y="281.5" class="main">thresholds</text></g>
+    <g class="ink"><rect class="node" x="299.5" y="347" width="258" height="76" rx="14"/><circle class="well" cx="330.5" cy="385" r="20"/><use xlink:href="#i-bars" transform="translate(317.3,371.8) scale(.55)"/><text x="449.5" y="379.5" class="main">JSON report and exit</text><text x="449.5" y="402.5" class="main">status</text></g>
+  </g>
+</svg>
